@@ -43,8 +43,8 @@ public static class Audit
         if (si.BitsPerSample < 4) Error("SI-BPS", $"STREAMINFO bits-per-sample {si.BitsPerSample} is below the minimum of 4");
         if (si.MinBlockSize > si.MaxBlockSize)
             Error("SI-BLOCK", $"STREAMINFO min block size {si.MinBlockSize} exceeds max {si.MaxBlockSize}");
-        if (si.MinBlockSize < 16)
-            Warn("SI-BLOCK", $"STREAMINFO min block size {si.MinBlockSize} is below the streamable-subset minimum of 16");
+        if (si.MinBlockSize < 16 && si.MaxBlockSize >= 16)
+            Warn("SI-BLOCK", $"STREAMINFO min block size {si.MinBlockSize} is below the streamable-subset minimum of 16 (only a short final frame may be smaller)");
         if (si.MinFrameSize > 0 && si.MaxFrameSize > 0 && si.MinFrameSize > si.MaxFrameSize)
             Error("SI-FRAME", $"STREAMINFO min frame size {si.MinFrameSize} exceeds max {si.MaxFrameSize}");
 
